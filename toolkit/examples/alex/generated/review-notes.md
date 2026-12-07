@@ -1,0 +1,2 @@
+# Review Notes
+FICTIONAL FIXTURE. Claims are reviewed within this fictional scenario on 2026-11-10; this is not approval by a real applicant. C06 is available alongside the work evidence. Personal-depth branch skipped. Do not imply budget ownership, people management, SQL experience or certification. Use all current claims, retaining uncertainty and sources. Update if travel flexibility, commitments, credentials or goals change.

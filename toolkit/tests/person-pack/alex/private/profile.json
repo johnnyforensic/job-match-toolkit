@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.2",
+  "profile_version": "1.0",
+  "updated": "2026-11-10",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Fictional resume",
+      "kind": "resume",
+      "supplied_date": "2026-11-10"
+    },
+    {
+      "id": "S02",
+      "title": "Fictional interview",
+      "kind": "interview",
+      "supplied_date": "2026-11-10"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "statement": "Maintained weekly scheduling for 12 instructors.",
+      "kind": "fact",
+      "evidence": "documented",
+      "sources": [
+        "S01:p1"
+      ],
+      "review": "approved",
+      "limits": "No line-management claim.",
+      "supersedes": null
+    },
+    {
+      "id": "C02",
+      "statement": "Designed a scheduling board and checklist; late corrections fell from 18 to 7 per month.",
+      "kind": "fact",
+      "evidence": "user-reported",
+      "sources": [
+        "S01:p2",
+        "S02:Q05-06"
+      ],
+      "review": "approved",
+      "limits": "Team outcome; manager enforced adoption. No isolated causal claim.",
+      "supersedes": null
+    },
+    {
+      "id": "C03",
+      "statement": "Trained four colleagues; uses spreadsheet formulas weekly.",
+      "kind": "fact",
+      "evidence": "user-reported",
+      "sources": [
+        "S01:p3",
+        "S02:Q07"
+      ],
+      "review": "approved",
+      "limits": "Training is not people management.",
+      "supersedes": null
+    },
+    {
+      "id": "C04",
+      "statement": "Has no professional SQL experience or project-management certification.",
+      "kind": "fact",
+      "evidence": "user-reported",
+      "sources": [
+        "S02:Q07"
+      ],
+      "review": "approved",
+      "limits": "Current as of interview; does not imply inability to learn.",
+      "supersedes": null
+    },
+    {
+      "id": "C05",
+      "statement": "Cannot accept required overnight travel.",
+      "kind": "preference",
+      "evidence": "user-reported",
+      "sources": [
+        "S02:Q14"
+      ],
+      "review": "approved",
+      "limits": "Explicit hard boundary.",
+      "supersedes": null
+    },
+    {
+      "id": "C06",
+      "statement": "Protects an evening for a personal commitment.",
+      "kind": "preference",
+      "evidence": "user-reported",
+      "sources": [
+        "S02:Q21"
+      ],
+      "review": "approved",
+      "limits": "The nature of the commitment was not supplied. Consider the stated time need; do not invent its reason.",
+      "supersedes": null
+    },
+    {
+      "id": "C07",
+      "statement": "Prefers plain specific professional writing.",
+      "kind": "preference",
+      "evidence": "user-reported",
+      "sources": [
+        "S02:Q26-30"
+      ],
+      "review": "approved",
+      "limits": "Avoid inflated leadership claims.",
+      "supersedes": null
+    }
+  ]
+}

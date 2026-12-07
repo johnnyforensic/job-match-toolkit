@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "checkpoint": "intake",
+  "profile_version": "0.1",
+  "topics": {
+    "purpose": {
+      "status": "pending",
+      "sources": []
+    },
+    "evidence": {
+      "status": "pending",
+      "sources": []
+    },
+    "direction": {
+      "status": "pending",
+      "sources": []
+    },
+    "conditions": {
+      "status": "pending",
+      "sources": []
+    },
+    "values": {
+      "status": "pending",
+      "sources": []
+    },
+    "boundaries": {
+      "status": "pending",
+      "sources": []
+    },
+    "voice": {
+      "status": "pending",
+      "sources": []
+    },
+    "review": {
+      "status": "pending",
+      "sources": []
+    }
+  },
+  "pending_conflicts": [],
+  "next_questions": [
+    "Q01",
+    "Q02",
+    "Q03"
+  ]
+}

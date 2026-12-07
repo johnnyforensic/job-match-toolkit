@@ -1,0 +1,2 @@
+# Personal Constitution
+FICTIONAL FIXTURE. Reliability includes making a process work for every affected shift, even when this delays launch (S02 Q16). Prefer useful responsibility over an impressive title (S02 Q01). Protect time for personal commitments (C06); their nature is unknown. These stated principles can inform career analysis and drafts, not immutable traits or automatic employer disclosures.

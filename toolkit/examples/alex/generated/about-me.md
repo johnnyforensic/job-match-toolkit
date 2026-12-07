@@ -1,0 +1,2 @@
+# About Me
+FICTIONAL FIXTURE. Alex seeks practical process-improvement work and values reliability. Weekly spreadsheet practice and workflow training are demonstrated; management and budget ownership are not. Plain, specific writing fits. A recurring personal commitment needs protected time and can inform fit analysis and drafts. The nature of the commitment was not supplied. Sources: C01–C07. Reviewed within this fictional scenario on 2026-11-10.

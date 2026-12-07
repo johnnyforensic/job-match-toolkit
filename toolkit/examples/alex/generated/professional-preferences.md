@@ -1,0 +1,2 @@
+# Professional Preferences
+FICTIONAL FIXTURE. Alex wants practical coordinator/process-improvement work; overnight travel is a hard boundary (C05); hybrid local work is acceptable (S02 Q14); plain professional voice matters (C07). A weekly personal commitment needs protected time (C06). Pay floor unknown. Ask about decision rights, actual travel requirements, scheduling predictability and how workflow success is measured. All supplied context is available to the analysis and draft.

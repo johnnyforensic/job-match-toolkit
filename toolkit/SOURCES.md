@@ -1,0 +1,8 @@
+# Sources and attribution
+This toolkit's questions, templates, rubric implementation and fictional examples are original synthesis, not a reproduction of source prompt collections.
+
+- Ruben Hassid, *I can be you.* (URL slug “you're just a text file”), How to AI / Substack, May 2, 2026: https://ruben.substack.com/p/youre-just-a-text-file . Inspiration: adaptive concrete interviewing, examples and contradictions, then compiling compact reusable context that changes future decisions and writing. This kit does not reproduce the 100-question quotas, require 100 answers, or claim to replicate a person.
+- Allie K. Miller, *The AI Context Vault*, supplied 13-page document. Inspiration: personal principles, career, life, relationships and goals as distinct context domains. Its seven numbered topic interviews were consolidated into an original optional coverage map. The source PDF and original full prompt bank are not included. No public URL or redistribution license was verified.
+- A user-supplied private job-match skill informed evidence rigor, candid verdicts, scope preservation, story-based drafts and separation of professional/cultural fit. The private source, its identifying facts and candidate-specific defaults are not included. Its thresholds were redesigned to remove overlapping verdicts and dimension-count edge cases.
+
+Source limitations: the previously mentioned generator Markdown was not available for direct inspection, so this build does not claim to reproduce or compare it line by line. This is an independent reusable implementation from the sources above. Attribution does not imply endorsement or permission to redistribute the source works. Do not bundle private inputs when sharing this blank toolkit.

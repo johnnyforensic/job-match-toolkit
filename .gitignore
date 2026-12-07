@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+/person-packs/
+/private/
+/sources/
+/context/
+/career/
+/analyses/

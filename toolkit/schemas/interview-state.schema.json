@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "checkpoint",
+    "profile_version",
+    "topics",
+    "pending_conflicts",
+    "next_questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "checkpoint": {
+      "type": "string"
+    },
+    "profile_version": {
+      "type": "string"
+    },
+    "topics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "sources"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "answered",
+              "skipped",
+              "unknown"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "pending_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

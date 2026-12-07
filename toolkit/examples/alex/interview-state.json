@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "checkpoint": "review complete; ready to export",
+  "profile_version": "1.0",
+  "topics": {
+    "purpose": {
+      "status": "answered",
+      "sources": [
+        "S02"
+      ]
+    },
+    "evidence": {
+      "status": "answered",
+      "sources": [
+        "S02"
+      ]
+    },
+    "direction": {
+      "status": "answered",
+      "sources": [
+        "S02"
+      ]
+    },
+    "conditions": {
+      "status": "answered",
+      "sources": [
+        "S02"
+      ]
+    },
+    "values": {
+      "status": "answered",
+      "sources": [
+        "S02"
+      ]
+    },
+    "boundaries": {
+      "status": "answered",
+      "sources": [
+        "S02"
+      ]
+    },
+    "voice": {
+      "status": "answered",
+      "sources": [
+        "S02"
+      ]
+    },
+    "review": {
+      "status": "answered",
+      "sources": [
+        "S02"
+      ]
+    },
+    "personal-depth": {
+      "status": "skipped",
+      "sources": [
+        "S02"
+      ]
+    }
+  },
+  "pending_conflicts": [],
+  "next_questions": []
+}

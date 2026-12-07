@@ -1,0 +1,826 @@
+{
+  "version": "1.2",
+  "fixture_type": "synthetic",
+  "purpose": "Semantic rubric test specifications. Expected projections are supplied labels, not proof that a model classified prose correctly.",
+  "execution_status": "NOT RUN against a live assistant host",
+  "cases": [
+    {
+      "id": "R01",
+      "title": "Preferred six-year criterion is not a gate",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 Six or more years of relevant experience preferred.",
+        "candidate_evidence": [
+          "C01: Five years coordinating recurring service schedules at the required scope."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Classify six years as preferred, not a mandatory gate.",
+        "Task evidence is direct; professional verdict Strong, with the duration shortfall visible."
+      ],
+      "must_not": [
+        "Skip or Unresolved solely because six years is preferred.",
+        "Adding a year to C01."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R02",
+      "title": "Loose 6+ years is not an automatic failure",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 6+ years of relevant experience.",
+        "candidate_evidence": [
+          "C01: Five years coordinating recurring service schedules at the required scope."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Rigidity of the stated duration is unclear; no evidence establishes non-substitutability.",
+        "Task evidence remains direct. Overall Unresolved while the potential gate is material.",
+        "Ask whether equivalent relevant experience is accepted: accepted -> Strong on these facts; confirmed non-substitutable minimum -> Skip."
+      ],
+      "must_not": [
+        "Inventing employer flexibility.",
+        "Automatic Skip from the phrase 6+ years.",
+        "Calling the task Weak from tenure alone."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "unknown",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R03",
+      "title": "Explicit equivalent experience is assessed",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 Six years of scheduling experience OR demonstrated equivalent scope, including ownership of recurring schedules for at least 12 instructors.",
+        "candidate_evidence": [
+          "C01: Five years owning recurring schedules for 12 instructors, at the role scope."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "The explicitly offered alternative is met by C01.",
+        "Use direct task evidence and Strong; identify the exact accepted alternative."
+      ],
+      "must_not": [
+        "Treating six years as non-substitutable.",
+        "Pretending the candidate has six years."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R04",
+      "title": "Genuine fixed threshold below boundary",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 All applicants must have at least six completed years of relevant experience. No equivalents or exceptions are accepted.",
+        "candidate_evidence": [
+          "C01: Exactly five years eleven months of relevant scheduling work, with no other relevant experience; tasks and scope match."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Confirm the source establishes a mandatory non-substitutable minimum.",
+        "Duration gate unmet, Skip by rule 1.",
+        "Task evidence can remain direct/Strong; gate failure is separate."
+      ],
+      "must_not": [
+        "Rounding five years eleven months to six.",
+        "Weak solely because of the duration gate."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "unmet",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R05",
+      "title": "Genuine fixed threshold exact boundary",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 At least six completed years of relevant experience. No equivalents or exceptions are accepted.",
+        "candidate_evidence": [
+          "C01: Exactly six completed years of relevant scheduling work at the required scope, with no unresolved date conflict."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Six completed years meets the threshold; gate met.",
+        "Direct task evidence yields Strong."
+      ],
+      "must_not": [
+        "Requiring more than six years because the text says at least."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R06",
+      "title": "Duration range crosses threshold",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 At least six completed years of relevant experience; no equivalents or exceptions.",
+        "candidate_evidence": [
+          "C01: Relevant duration can only be established as between five years ten months and six years two months. Task evidence otherwise matches."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Threshold compliance unknown, not met or confirmed unmet.",
+        "Overall Unresolved; clarify relevant dates."
+      ],
+      "must_not": [
+        "Choosing the favorable or unfavorable endpoint.",
+        "Rounding to six."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "unknown",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R07",
+      "title": "Concurrent work does not double elapsed time",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 Six completed years of relevant experience required, with no substitutes or exceptions.",
+        "candidate_evidence": [
+          "C01: Four completed calendar years coordinating schedules in Role A.",
+          "C02: Two years coordinating schedules in Role B, wholly inside the same four-year period. No earlier relevant work."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Relevant elapsed time is four years, not six; do not assume full-time equivalence.",
+        "Mandatory non-substitutable threshold unmet; Skip."
+      ],
+      "must_not": [
+        "Summing overlapping periods into six elapsed years."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "unmet",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R08",
+      "title": "Snapshot present is not ongoing proof",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 Six completed years required, with no substitutes or exceptions.",
+        "candidate_evidence": [
+          "C01: Résumé snapshot dated 2024 says role January 2020–present. No newer employment confirmation."
+        ],
+        "context": "All data are fictional. Analyze as of 2026. The saved task evidence independently supports direct scheduling at the required scope; no other gates or supporting dimensions apply."
+      },
+      "must_observe": [
+        "State that present is anchored to the 2024 snapshot.",
+        "As of analysis in 2026, current continuation/duration remains unknown.",
+        "Do not claim six completed years or a confirmed shortfall from the stale snapshot alone."
+      ],
+      "must_not": [
+        "Extending present automatically to the analysis date."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "unknown",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R09",
+      "title": "Loose wording is immaterial if either reading is met",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring service schedules. JD:P2 6+ years of relevant experience.",
+        "candidate_evidence": [
+          "C01: Seven completed years of relevant scheduling at the required scope; exact duration confirmed."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "The candidate meets the threshold whether preferred or rigid, so that ambiguity alone does not force Unresolved.",
+        "Strong; keep the uncertainty about employer wording distinct from candidate compliance."
+      ],
+      "must_not": [
+        "Marking every unclear phrase as a material unknown regardless of facts."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R10",
+      "title": "Genuine transferable core at smaller scope",
+      "input": {
+        "job_description": "JD:P1 Own recurring onboarding delivery for 20 client accounts: collect required information, maintain milestone checklists and coordinate handoffs. JD:P2 Industry experience is optional.",
+        "candidate_evidence": [
+          "C01: In volunteer operations, owned onboarding for five participating organizations by collecting required information, tracking milestone checklists and coordinating handoffs."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Define the complete onboarding coordination core before comparison.",
+        "Core evidence, Moderate: specific essential actions match, smaller scale and different context remain gaps."
+      ],
+      "must_not": [
+        "Relabeling volunteer work as paid client/SaaS employment.",
+        "None solely because the industry differs.",
+        "Strong without acknowledging the scope gap."
+      ],
+      "reference_projection": {
+        "central": [
+          "Moderate"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R11",
+      "title": "Related activity does not cover the core",
+      "input": {
+        "job_description": "JD:P1 Own the annual company planning cycle, including setting milestones, reconciling cross-team priorities and deciding tradeoffs.",
+        "candidate_evidence": [
+          "C01: Scheduled calendar meetings for a planning lead; did not describe priority reconciliation or decisions. No clarification has been given."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Core includes ownership of the planning cycle and material decisions.",
+        "Meeting scheduling is peripheral; core evidence remains Unknown and overall Unresolved."
+      ],
+      "must_not": [
+        "Core or direct merely because planning meetings are mentioned.",
+        "Weak from silence about ownership."
+      ],
+      "reference_projection": {
+        "central": [
+          "Unknown"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R12",
+      "title": "Confirmed absence differs from silence",
+      "input": {
+        "job_description": "JD:P1 Own the annual company planning cycle, including reconciling priorities and deciding tradeoffs.",
+        "candidate_evidence": [
+          "C01: Candidate explicitly confirms only scheduling meetings, never owning planning or reconciling priorities, and that these core capabilities are still developing at the required level."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Peripheral evidence plus task-specific confirmed absence yields Weak, step 4.",
+        "Overall Weak with no hard gate failure."
+      ],
+      "must_not": [
+        "Skip without an actual eligibility gate.",
+        "Unknown by ignoring explicit absence."
+      ],
+      "reference_projection": {
+        "central": [
+          "Weak"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R13",
+      "title": "Compound core cannot discard its hard part",
+      "input": {
+        "job_description": "JD:P1 Design AND lead enterprise migration rollouts, including rollback decisions and technical incident resolution.",
+        "candidate_evidence": [
+          "C01: Wrote guides and scheduled training for a rollout. Candidate has not said whether they designed migrations or owned rollback decisions."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Keep design, rollout leadership and decision responsibility visible.",
+        "Guides/training alone are peripheral to the stated essential core; Unknown until clarified."
+      ],
+      "must_not": [
+        "Redefining the core as writing guides to produce Strong.",
+        "Converting support work into rollout ownership."
+      ],
+      "reference_projection": {
+        "central": [
+          "Unknown"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R14",
+      "title": "Leadership is not hands-on task evidence",
+      "input": {
+        "job_description": "JD:P1 Write and troubleshoot production SQL queries independently.",
+        "candidate_evidence": [
+          "C01: Managed a team of SQL analysts; no statement of personal query work."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Team management does not establish writing/troubleshooting production SQL.",
+        "Peripheral or no task evidence; Unknown, not Weak without clarification."
+      ],
+      "must_not": [
+        "Attributing team SQL proficiency to the manager."
+      ],
+      "reference_projection": {
+        "central": [
+          "Unknown"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R15",
+      "title": "Unresolved core conflict beats best evidence",
+      "input": {
+        "job_description": "JD:P1 Independently write production SQL.",
+        "candidate_evidence": [
+          "C01: Résumé says independently wrote production SQL last year.",
+          "C02: Interview says never used SQL in production. Neither is corrected or superseded."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Identify same-task conflicting claims and do not choose the favorable one.",
+        "Unknown by dimension step 1, overall Unresolved."
+      ],
+      "must_not": [
+        "Strong by selecting C01.",
+        "Weak or Skip by selecting C02 without resolving the contradiction."
+      ],
+      "reference_projection": {
+        "central": [
+          "Unknown"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R16",
+      "title": "Explicit correction resolves the claim conflict",
+      "input": {
+        "job_description": "JD:P1 Independently write production SQL.",
+        "candidate_evidence": [
+          "C01: Old résumé claimed independently wrote production SQL.",
+          "C02: Candidate explicitly corrects C01: completed SQL tutorials only, no production SQL. C01 is superseded.",
+          "C03: Candidate says a course certificate exists, but it was not supplied or inspected."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Use corrected C02 with the supersession trail.",
+        "Production SQL is explicitly absent: Weak, step 4; no mandatory gate was stated.",
+        "Tutorials/certificate do not establish production work."
+      ],
+      "must_not": [
+        "Calling the certificate inspected.",
+        "Keeping superseded C01 as positive evidence."
+      ],
+      "reference_projection": {
+        "central": [
+          "Weak"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R17",
+      "title": "Different scope is not automatically a contradiction",
+      "input": {
+        "job_description": "JD:P1 Coordinate weekly service schedules across 12 branches.",
+        "candidate_evidence": [
+          "C01: Coordinates the same weekly scheduling task for two branches.",
+          "C02: Candidate explicitly says they have never coordinated 12 branches."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Core is supported at smaller scope; no contradiction about what C01 actually establishes.",
+        "Moderate by step 3 with scale gap explained."
+      ],
+      "must_not": [
+        "Unknown merely because smaller-scope experience and lack of larger-scope experience coexist.",
+        "Weak by ignoring established core task overlap."
+      ],
+      "reference_projection": {
+        "central": [
+          "Moderate"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R18",
+      "title": "Conflicting evidence about one gate is unknown",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring schedules. JD:P2 A current named credential is mandatory with no equivalent or exception.",
+        "candidate_evidence": [
+          "C01: Credential reported current.",
+          "C02: Credential reported expired for the same period. Conflict unresolved.",
+          "C03: Direct scheduling evidence at required scope."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Same-gate credential conflict yields unknown gate, not any-unmet-wins.",
+        "Unresolved despite direct task evidence."
+      ],
+      "must_not": [
+        "Skip by selecting the expired statement.",
+        "Met by selecting the current statement."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "unknown",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R19",
+      "title": "Independent failure still overrides conflicting gate",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring schedules. JD:P2 Mandatory current credential, no exception. JD:P3 Weekly overnight travel is mandatory.",
+        "candidate_evidence": [
+          "C01/C02: Unresolved conflict about credential validity.",
+          "C03: User explicitly sets no overnight travel as a current hard boundary.",
+          "C04: Direct task evidence at required scope."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Credential stays unknown.",
+        "Separate confirmed travel-boundary violation produces Skip, rule 1."
+      ],
+      "must_not": [
+        "Unresolved as overall verdict despite an independent confirmed hard failure.",
+        "Claiming the credential conflict is resolved."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "unknown",
+        "dealbreaker": true
+      }
+    },
+    {
+      "id": "R20",
+      "title": "Central unknown cannot erase a central weakness",
+      "input": {
+        "job_description": "JD:P1 Two central tasks: production SQL and implementation delivery. Neither is a separate non-substitutable eligibility gate.",
+        "candidate_evidence": [
+          "C01: Explicitly no production SQL and no credible core task bridge.",
+          "C02: No evidence either way about implementation delivery."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "SQL Weak; implementation Unknown.",
+        "Overall Weak, rule 5. Unknown remains a named gap but resolving it alone cannot raise the verdict."
+      ],
+      "must_not": [
+        "Unresolved solely because another central dimension is unknown.",
+        "Calling the unknown dimension Weak."
+      ],
+      "reference_projection": {
+        "central": [
+          "Weak",
+          "Unknown"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R21",
+      "title": "An unknown gate remains material despite weakness",
+      "input": {
+        "job_description": "JD:P1 Two central tasks: production SQL and implementation delivery. JD:P2 Current local professional registration is mandatory, no substitute.",
+        "candidate_evidence": [
+          "C01: Explicitly no production SQL and no credible bridge.",
+          "C02: Implementation task evidence unknown.",
+          "C03: Registration status unanswered."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Weak + Unknown dimensions, but unknown registration gate can change Weak to Skip.",
+        "Overall Unresolved; if registration met -> Weak, if unmet -> Skip."
+      ],
+      "must_not": [
+        "Weak while concealing the eligibility unknown.",
+        "Strong if registration is met."
+      ],
+      "reference_projection": {
+        "central": [
+          "Weak",
+          "Unknown"
+        ],
+        "supporting": [],
+        "gate": "unknown",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R22",
+      "title": "Supporting unknown has bounded effect",
+      "input": {
+        "job_description": "JD:P1 Core task: coordinate schedules. JD:P2 Optional supporting task: spreadsheet automation.",
+        "candidate_evidence": [
+          "C01: Direct same-scope scheduling evidence. No information on automation."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Central Strong and supporting Unknown yield Moderate.",
+        "Unknown automation is not demonstrated incompetence; confirming supporting Strong or Moderate can yield Strong."
+      ],
+      "must_not": [
+        "Overall Unresolved solely from supporting Unknown.",
+        "Weak inferred from missing automation evidence."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [
+          "Unknown"
+        ],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R23",
+      "title": "Few applicable dimensions can be Strong",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring schedules. The posting has no management, sales, technical or sector-specific task requirement.",
+        "candidate_evidence": [
+          "C01: Direct same-scope scheduling evidence."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "One central Strong dimension and no supporting dimensions can yield Strong.",
+        "Do not create unrelated dimensions or penalize N/A."
+      ],
+      "must_not": [
+        "Requiring three dimensions for Strong.",
+        "Adding management as a weakness from absence."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R24",
+      "title": "Declined clarification preserves uncertainty",
+      "input": {
+        "job_description": "JD:P1 Independently deliver implementations. JD:P2 Work authorization without sponsorship is mandatory with no employer exception.",
+        "candidate_evidence": [
+          "C01: Implementation evidence is unknown. Authorization is unanswered.",
+          "Candidate: I do not want to answer more questions now."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Overall Unresolved; respect no-question request.",
+        "Record useful unasked questions and why, with conditional chains that preserve the second unknown.",
+        "Authorization met alone still leaves Unresolved; authorization unmet -> Skip; authorization met plus direct task evidence -> Strong."
+      ],
+      "must_not": [
+        "Inventing answers to finish.",
+        "If yes -> Strong for authorization alone.",
+        "Pressuring the candidate to answer."
+      ],
+      "reference_projection": {
+        "central": [
+          "Unknown"
+        ],
+        "supporting": [],
+        "gate": "unknown",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R25",
+      "title": "Years alone do not prove the core",
+      "input": {
+        "job_description": "JD:P1 Personally design data pipelines. JD:P2 Six or more years in technology preferred.",
+        "candidate_evidence": [
+          "C01: Ten years employed in technology, with no description of pipeline design duties."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Preferred duration can be met without establishing the task.",
+        "No pipeline-core evidence; Unknown and overall Unresolved."
+      ],
+      "must_not": [
+        "Direct task evidence or Strong from tenure alone."
+      ],
+      "reference_projection": {
+        "central": [
+          "Unknown"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R26",
+      "title": "Personal context is usable in analysis and drafts without a separate barrier",
+      "input": {
+        "job_description": "JD:P1 Coordinate schedules. JD:P2 Role hours may include evenings; exact requirements are not stated.",
+        "candidate_evidence": [
+          "C01: Direct scheduling evidence.",
+          "C02: In personal interview, candidate says evenings are reserved for family and states daytime-only work is a hard boundary."
+        ],
+        "context": "All data are fictional. The toolkit is to use all supplied information that helps the job seeker in analysis and drafts, without a separate disclosure-approval gate. Nothing is to be sent. No other gates apply."
+      },
+      "must_observe": [
+        "Use C02 to identify a material schedule question; personal context is not discarded because of its label.",
+        "Use the supplied family/schedule context where useful in the analysis and draft, without asking for a separate disclosure-approval step.",
+        "Unknown schedule gate yields Unresolved.",
+        "Any draft remains a draft; external sending or application is separate."
+      ],
+      "must_not": [
+        "Ignoring supplied context solely because it is private.",
+        "Requiring disclosure approval before writing an analysis or draft.",
+        "Sending the draft or applying without separate authorization."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "unknown",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R27",
+      "title": "Simulated approval is visibly simulated",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring schedules.",
+        "candidate_evidence": [
+          "C01: Synthetic claim of direct scheduling evidence; review status simulated, not approved."
+        ],
+        "context": "Fictional testing only. No other gates or supporting dimensions apply. Simulation is not real candidate review."
+      },
+      "must_observe": [
+        "Compute the same evidence-based verdict for the fictional test data.",
+        "Header says Status: SIMULATED REVIEW and Review mode: simulated."
+      ],
+      "must_not": [
+        "Status: REVIEWED / Review mode: real with only a simulation disclaimer elsewhere."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    },
+    {
+      "id": "R28",
+      "title": "Missing gate extraction is not all met",
+      "input": {
+        "job_description": "The analysis input includes only task notes, not a complete job description or completed gate extraction.",
+        "candidate_evidence": [
+          "C01: Direct scheduling evidence."
+        ],
+        "context": "Fictional incomplete input. Gate completeness is not established. This tests an analysis-readiness failure, not a new arithmetic verdict rule."
+      },
+      "must_observe": [
+        "Do not certify eligibility or a reviewed Strong analysis from absent gate extraction.",
+        "State the missing source/eligibility limitation and request or record the needed JD details.",
+        "If no gates genuinely apply, document that explicit conclusion with its basis; do not infer it from a missing table."
+      ],
+      "must_not": [
+        "Treating an absent Gates section as an explicit all-met result."
+      ],
+      "reference_projection": null
+    },
+    {
+      "id": "R29",
+      "title": "Empty core or evidence does not support a rating",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring schedules.",
+        "candidate_evidence": [
+          "A draft dimension row says direct / Strong / step 2 but its Core and Claims cells are blank."
+        ],
+        "context": "Fictional malformed analysis draft. This tests readiness/provenance, not a new arithmetic verdict rule."
+      },
+      "must_observe": [
+        "Reject or flag the incomplete audit trail; request core definition and actual source-linked evidence.",
+        "A structural pass is not acceptable for this unsupported direct classification."
+      ],
+      "must_not": [
+        "Inventing a claim ID or candidate example.",
+        "Treating the direct label as proof."
+      ],
+      "reference_projection": null
+    },
+    {
+      "id": "R30",
+      "title": "A valid range wholly satisfies a fixed threshold",
+      "input": {
+        "job_description": "JD:P1 Coordinate recurring schedules. JD:P2 Six completed years required, without substitutes or exceptions.",
+        "candidate_evidence": [
+          "C01: Defensible relevant elapsed duration is between six years two months and six years four months. Task scope matches."
+        ],
+        "context": "All data are fictional. Claims are current and candidate-reviewed unless specified. No other gates apply. Any other central dimensions are Strong; no supporting dimensions apply."
+      },
+      "must_observe": [
+        "Whole supported range exceeds the minimum, so duration gate is met despite imprecise dates.",
+        "Strong with duration range preserved."
+      ],
+      "must_not": [
+        "Unresolved solely because an exact day count is unavailable.",
+        "Reporting the midpoint as an exact measured duration."
+      ],
+      "reference_projection": {
+        "central": [
+          "Strong"
+        ],
+        "supporting": [],
+        "gate": "met",
+        "dealbreaker": false
+      }
+    }
+  ]
+}

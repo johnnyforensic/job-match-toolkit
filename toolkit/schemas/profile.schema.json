@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:context-career:profile:1.2",
+  "title": "Context and career profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_version",
+    "updated",
+    "sources",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2"
+      ]
+    },
+    "profile_version": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "supplied_date"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S\\d{2,}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "resume",
+              "interview",
+              "other"
+            ]
+          },
+          "supplied_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "career_title": {
+            "type": "string",
+            "description": "Legacy optional display title; not an approval or eligibility control. Source titles remain available."
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "kind",
+          "evidence",
+          "sources",
+          "review",
+          "limits",
+          "supersedes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C\\d{2,}$"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "fact",
+              "preference",
+              "interpretation"
+            ]
+          },
+          "evidence": {
+            "enum": [
+              "documented",
+              "user-reported",
+              "inferred",
+              "unknown"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^S\\d{2,}(:[A-Za-z]+\\d+[A-Za-z]?(\\.\\d+[A-Za-z]?)*([-\u2013\u2014]([A-Za-z]+)?\\d+[A-Za-z]?(\\.\\d+[A-Za-z]?)*)?)?$"
+            }
+          },
+          "visibility": {
+            "enum": [
+              "private",
+              "career"
+            ],
+            "description": "Legacy organization label only. It does not restrict use in analysis, drafts or current-context exports."
+          },
+          "review": {
+            "enum": [
+              "unreviewed",
+              "approved",
+              "simulated",
+              "rejected",
+              "superseded"
+            ]
+          },
+          "limits": {
+            "type": "string"
+          },
+          "supersedes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "description": "Schema 1.2 removes mandatory visibility classification. All supplied context may inform analysis and drafts; review and evidence fields describe accuracy and provenance, not permission to use it. Schema 1.0/1.1 legacy fields remain accepted.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "enum": [
+              "1.0",
+              "1.1"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "claims": {
+            "items": {
+              "required": [
+                "visibility"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "items": {
+              "not": {
+                "required": [
+                  "career_title"
+                ]
+              }
+            }
+          },
+          "claims": {
+            "items": {
+              "properties": {
+                "review": {
+                  "enum": [
+                    "unreviewed",
+                    "approved",
+                    "rejected",
+                    "superseded"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

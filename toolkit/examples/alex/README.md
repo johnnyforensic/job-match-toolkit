@@ -1,0 +1,5 @@
+# Fictional end-to-end walkthrough
+Read 01 résumé → 02 interview → profile.json and generated files → 03 jobs → 04 analyses.
+The evidence ledger resolves team-versus-personal ambiguity, records absent qualifications only after the fictional candidate confirms them, uses a personal commitment to inform fit, and produces different honest outcomes for two jobs.
+All candidate and employer information is fictional. Review statuses model the fictional review round, not approval by a real person; never merge this fixture into a real person's profile. A real-person test using fabricated answers instead uses simulated status and SIMULATED REVIEW labels.
+Try the input in a fresh AI chat and compare to these acceptance expectations. Wording can differ; evidence, full-context access, no automatic sending and verdict precedence must not. This authored walkthrough is not proof that every AI host obeys the instructions. The legacy private/ folder in tests/person-pack/alex tests backward compatibility; new packs use context/.

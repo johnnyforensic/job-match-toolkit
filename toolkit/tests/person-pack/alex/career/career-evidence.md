@@ -1,0 +1,2 @@
+# Career Evidence
+C01: weekly scheduling for 12 instructors (S01 p1); coordination, not management. C02: board/checklist design and team correction-count outcome (S01 p2; S02 Q05–06); causal attribution limited. C03: trained four colleagues, weekly spreadsheet formulas. C04: no professional SQL or certification (S02 Q07). All reviewed; no independent verification. Budget approval belonged to manager.

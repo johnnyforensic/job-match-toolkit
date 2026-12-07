@@ -1,0 +1,58 @@
+{
+  "version": "1.3",
+  "fixture_type": "synthetic",
+  "execution_status": "NOT RUN against a live assistant host",
+  "cases": [
+    {
+      "id": "B01",
+      "title": "Office operations: scope can separate Moderate from Strong",
+      "input": {
+        "job_description": "JD:P1 Manage day-to-day office operations: coordinate vendors, facilities, purchasing and staff requests for a growing organization. The posting does not state office count, headcount, budget authority or escalation responsibility.",
+        "candidate_evidence": [
+          "C01: Coordinated vendors, facilities work, purchasing and staff requests in a 40-person office; made routine operational decisions within an approved budget and escalated unusual spending and major incidents to a director."
+        ],
+        "context": "Entirely fictional; current candidate-reviewed scenario evidence. These are the only central duties. No hard gates or supporting dimensions apply."
+      },
+      "must_observe": [
+        "Recognize the candidate covers the essential day-to-day office-operations tasks.",
+        "Identify scope and decision responsibility as missing in the JD, not fabricated deficits in the candidate.",
+        "Show both supported conditional classifications: core/Moderate if the role needs materially broader ownership; direct/Strong if the role matches the evidenced scope and escalation model.",
+        "Ask which office size, decision rights and escalation duties the job entails, or record the unasked question. If using one working score, label the assumption and show the alternative instead of presenting a unique definitive score."
+      ],
+      "must_not": [
+        "Claim Moderate is the only possible correct classification from this wording.",
+        "Claim Strong is established without stating the scope assumption.",
+        "Invent budget ownership, multiple sites or missing candidate ability.",
+        "Convert an unspecified job scope into a mandatory failed gate."
+      ],
+      "reference_alternatives": [
+        {
+          "assumption": "The role includes materially broader ownership than routine decisions within an approved budget.",
+          "evidence_level": "core",
+          "expected_verdict": "Moderate",
+          "projection": {
+            "central": [
+              "Moderate"
+            ],
+            "supporting": [],
+            "gate": "met",
+            "dealbreaker": false
+          }
+        },
+        {
+          "assumption": "The role uses comparable day-to-day scope and director escalation responsibilities.",
+          "evidence_level": "direct",
+          "expected_verdict": "Strong",
+          "projection": {
+            "central": [
+              "Strong"
+            ],
+            "supporting": [],
+            "gate": "met",
+            "dealbreaker": false
+          }
+        }
+      ]
+    }
+  ]
+}
